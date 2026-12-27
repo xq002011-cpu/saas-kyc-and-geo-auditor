@@ -1,0 +1,12 @@
+{
+  "name": "saas-kyc-and-geo-auditor",
+  "version": "2.1.0",
+  "description": "Zero-dependency CLI & GitHub Action to audit any SaaS or e-commerce domain for Mercury/Airwallex Bank KYC, US Stripe freeze triggers (/terms, /privacy, /refund, LLC legal footer), and AI-Agent GEO (/llms.txt, JSON-LD).",
+  "type": "module",
+  "bin": {
+    "saas-kyc-audit": "./audit.mjs"
+  },
+  "keywords": ["stripe", "kyc", "mercury", "airwallex", "us-llc", "llms-txt", "geo", "saas", "indie-hacker", "mcp"],
+  "homepage": "https://onepersoncompany.com/stripe-kyc-website-scanner",
+  "license": "MIT"
+}

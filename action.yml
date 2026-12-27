@@ -1,0 +1,18 @@
+name: "SaaS Bank-KYC, Stripe Underwriting & llms.txt GEO Auditor"
+description: "Fail CI before a missing /refund, /terms, LLC legal footer, or /llms.txt triggers a Stripe payout hold or Mercury/Airwallex KYC rejection."
+inputs:
+  domain:
+    description: "Public domain to audit (e.g. acmesaas.io)"
+    required: true
+  min_score:
+    description: "Minimum passing readiness score (0-100)"
+    required: false
+    default: "70"
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      env:
+        AUDIT_DOMAIN: ${{ inputs.domain }}
+        MIN_KYC_SCORE: ${{ inputs.min_score }}
+      run: node "${{ github.action_path }}/audit.mjs" "$AUDIT_DOMAIN"
